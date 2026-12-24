@@ -312,3 +312,4 @@ func LoggerWithConfig(conf LoggerConfig) HandlerFunc {
 		fmt.Fprint(out, formatter(param))
 	}
 }
+// context test
