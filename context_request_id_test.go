@@ -26,6 +26,7 @@ func TestContextRequestID(t *testing.T) {
 			c.Request = httptest.NewRequest(http.MethodGet, "/", nil)
 			c.Request.Header.Set(requestIDHeader, tt.header)
 			assert.Equal(t, tt.want, c.RequestID())
+			assert.Equal(t, tt.want != "", c.HasRequestID())
 		})
 	}
 }
