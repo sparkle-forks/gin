@@ -25,3 +25,8 @@ func isRequestIDByte(b byte) bool {
 	return b >= 'a' && b <= 'z' || b >= 'A' && b <= 'Z' || b >= '0' && b <= '9' ||
 		b == '-' || b == '_' || b == '.'
 }
+
+// HasRequestID reports whether the request carries a valid X-Request-Id header.
+func (c *Context) HasRequestID() bool {
+	return c.RequestID() != ""
+}
