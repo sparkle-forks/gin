@@ -57,3 +57,8 @@ func TestLimitRequestBodyPanicsWithoutPositiveLimit(t *testing.T) {
 	assert.Panics(t, func() { LimitRequestBody(0) })
 	assert.Panics(t, func() { LimitRequestBody(-1) })
 }
+
+func TestLimitRequestBodyCountsBytesNotCharacters(t *testing.T) {
+	recorder, _ := sendLimitedBody(t, "ééééé", true)
+	assert.Equal(t, http.StatusRequestEntityTooLarge, recorder.Code)
+}
