@@ -2,11 +2,11 @@ package gin
 
 const (
 	requestIDHeader    = "X-Request-Id"
-	maxRequestIDLength = 128
+	maxRequestIDLength = 64
 )
 
 // RequestID returns the request's X-Request-Id header, or an empty string when the
-// header is missing, longer than 128 bytes, or has a character other than ASCII
+// header is missing, longer than 64 bytes, or has a character other than ASCII
 // letters, digits, '-', '_' and '.'.
 func (c *Context) RequestID() string {
 	requestID := c.GetHeader(requestIDHeader)
