@@ -14,8 +14,8 @@ func TestRequireRequestID(t *testing.T) {
 		wantCode int
 		wantBody string
 	}{
-		"missing": {"", http.StatusBadRequest, `{"error":"a valid X-Request-Id header is required"}`},
-		"invalid": {"a b", http.StatusBadRequest, `{"error":"a valid X-Request-Id header is required"}`},
+		"missing": {"", http.StatusBadRequest, `{"error":"send a valid X-Request-Id header"}`},
+		"invalid": {"a b", http.StatusBadRequest, `{"error":"send a valid X-Request-Id header"}`},
 		"valid":   {"req-1", http.StatusOK, "handled"},
 	}
 	for name, tt := range tests {

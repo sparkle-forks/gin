@@ -7,7 +7,7 @@ import "net/http"
 func RequireRequestID() HandlerFunc {
 	return func(c *Context) {
 		if !c.HasRequestID() {
-			c.AbortWithStatusJSON(http.StatusBadRequest, H{"error": "a valid X-Request-Id header is required"})
+			c.AbortWithStatusJSON(http.StatusBadRequest, H{"error": "send a valid X-Request-Id header"})
 			return
 		}
 		c.Header(requestIDHeader, c.RequestID())
